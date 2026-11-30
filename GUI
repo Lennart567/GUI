@@ -547,17 +547,15 @@ function OrionLib:MakeWindow(WindowConfig)
 
 	-- ── Subtitle-Label (unter dem Avatar, über dem Premium-Badge) ──────────
 	local SubtitleLabel = AddThemeObject(SetProps(MakeElement("Label",
-		WindowConfig.Subtitle, 11), {
-		Size     = UDim2.new(1, -60, 0, 11),
-		-- HidePremium=false → Name bei Y=12, Subtitle direkt drunter bei Y=27
-		-- HidePremium=true  → Name bei Y=19, Subtitle bei Y=34
-		Position = WindowConfig.HidePremium
-			and UDim2.new(0, 50, 0, 34)
-			or  UDim2.new(0, 50, 0, 27),
-		Font     = Enum.Font.Gotham,
-		Name     = "Subtitle",
-		Visible  = WindowConfig.Subtitle ~= "",
-		ClipsDescendants = true
+    	WindowConfig.Subtitle, 13), {
+    	Size     = UDim2.new(1, -60, 0, 13),
+    	Position = WindowConfig.HidePremium
+        	and UDim2.new(0, 50, 0, 34)
+        	or  UDim2.new(0, 50, 0, 27),
+    	Font     = Enum.Font.GothamSemibold,
+    	Name     = "Subtitle",
+    	Visible  = WindowConfig.Subtitle ~= "",
+    	ClipsDescendants = true
 	}), "TextDark")
 	-- ───────────────────────────────────────────────────────────────────────
 
@@ -771,7 +769,7 @@ function OrionLib:MakeWindow(WindowConfig)
 			AddThemeObject(SetProps(MakeElement("Label", TabConfig.Name, 14), {
 				Size = UDim2.new(1, -35, 1, 0),
 				Position = UDim2.new(0, 35, 0, 0),
-				Font = Enum.Font.GothamSemibold,
+				Font     = Enum.Font.GothamSemibold,
 				TextTransparency = 0.4,
 				Name = "Title"
 			}), "Text")
